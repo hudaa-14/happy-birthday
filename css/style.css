@@ -1,0 +1,874 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Poppins,sans-serif;
+
+    background:#071A2F;
+
+    overflow-x:hidden;
+    overflow-y: auto;
+
+    opacity:0;
+
+    animation: fadeIn .8s ease forwards;
+}
+
+/* Background */
+
+.opening{
+
+    position: fixed;
+    inset:0;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:linear-gradient(
+    180deg,
+    #071A2F,
+    #0B2742,
+    #071A2F);
+
+    z-index:9999;
+
+}
+
+/* Glass */
+
+.glass{
+
+    width:90%;
+    max-width:420px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    padding:50px 35px;
+
+    text-align:center;
+
+    color:white;
+
+    z-index:5;
+
+    box-shadow:
+    0 0 30px rgba(0,200,255,.15);
+
+}
+
+.small{
+
+    letter-spacing:2px;
+
+    color:#9fdcff;
+
+    margin-bottom:15px;
+
+}
+
+h1{
+
+    font-size:48px;
+
+    font-family:"Playfair Display",serif;
+
+}
+
+h2{
+
+    margin-top:15px;
+
+    color:#00C8FF;
+
+    font-weight:500;
+
+}
+
+button{
+
+    margin-top:40px;
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:50px;
+
+    padding:15px 35px;
+
+    font-size:16px;
+
+    color:white;
+
+    background:linear-gradient(
+    45deg,
+    #00C8FF,
+    #1D8FFF);
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 10px 25px
+    rgba(0,200,255,.4);
+
+}
+
+/* =======================
+      COVER
+======================= */
+
+.hidden{
+
+    display:none;
+
+}
+
+.cover{
+
+    position: fixed;
+    inset:0;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at top,#123c66,#071A2F);
+
+    color:white;
+
+    z-index:9998;
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.2),
+    rgba(0,0,0,.4));
+
+}
+
+.cover-content{
+
+    z-index:2;
+
+    text-align:center;
+
+    width:90%;
+
+}
+
+.cover h1{
+
+    font-size:50px;
+
+    margin-bottom:15px;
+
+    color:#00C8FF;
+
+}
+
+.cover p{
+
+    color:#d9f4ff;
+
+    margin-bottom:35px;
+
+}
+
+.polaroid{
+
+    width:260px;
+
+    margin:auto;
+
+    padding:12px;
+
+    background:white;
+
+    border-radius:8px;
+
+    transform:rotate(-4deg);
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.5);
+
+    animation:float 3s ease-in-out infinite;
+
+}
+
+.polaroid img{
+
+    width:100%;
+
+    display:block;
+
+    border-radius:5px;
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:
+        translateY(0)
+        rotate(-4deg);
+
+    }
+
+    50%{
+
+        transform:
+        translateY(-15px)
+        rotate(-2deg);
+
+    }
+
+    100%{
+
+        transform:
+        translateY(0)
+        rotate(-4deg);
+
+    }
+
+}
+
+#storyBtn{
+
+    margin-top:40px;
+
+}
+
+/* =======================
+   JOURNEY
+======================= */
+
+.journey{
+
+    background:#071A2F;
+
+    min-height:100vh;
+
+    padding:100px 20px;
+
+    color:white;
+
+}
+
+.journey-title{
+
+    text-align:center;
+
+    margin-bottom:80px;
+
+}
+
+.journey-title h1{
+
+    color:#00C8FF;
+
+    font-size:45px;
+
+}
+
+.journey-title p{
+
+    color:#ccefff;
+
+    margin-top:15px;
+
+}
+
+.timeline{
+
+    position:relative;
+
+    width:90%;
+
+    max-width:900px;
+
+    margin:auto;
+
+}
+
+.timeline::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:0;
+
+    width:4px;
+
+    height:100%;
+
+    background:#00C8FF;
+
+    transform:translateX(-50%);
+
+}
+
+.memory{
+
+    width:50%;
+
+    padding:25px;
+
+    position:relative;
+
+}
+
+.left{
+
+    left:0;
+
+}
+
+.right{
+
+    left:50%;
+
+}
+
+.memory-card{
+
+    background:#102B46;
+
+    border-radius:25px;
+
+    padding:20px;
+
+    margin-left:50px;
+
+    transition:.4s;
+
+    box-shadow:0 0 25px rgba(0,200,255,.15);
+
+}
+
+.memory-card img{
+
+    width:100%;
+
+    border-radius:15px;
+
+    margin-bottom:15px;
+
+}
+
+.memory-card h2{
+
+    color:#00C8FF;
+
+    margin-bottom:10px;
+
+}
+
+.memory-card p{
+
+    line-height:1.7;
+
+}
+
+/* ==========================
+        LETTER
+========================== */
+
+.letter{
+
+    min-height:100hv;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#071A2F;
+
+    color:white;
+
+    padding:40px;
+
+}
+
+.letter-container{
+
+    width:90%;
+
+    max-width:700px;
+
+    text-align:center;
+
+}
+
+.envelope{
+
+    font-size:90px;
+
+    margin-bottom:30px;
+
+    animation:float 2s ease-in-out infinite;
+
+}
+
+.letter-paper{
+
+    background:white;
+
+    color:#222;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+}
+
+.letter-paper h1{
+
+    margin-bottom:25px;
+
+    color:#00AEEF;
+
+}
+
+.letter-paper p{
+
+    line-height:2;
+
+    text-align:justify;
+
+    font-size:18px;
+
+}
+
+/* ==========================
+        GALLERY
+========================== */
+
+.gallery{
+
+    min-height:100vh;
+
+    background:#071A2F;
+
+    color:white;
+
+    padding:80px 20px;
+
+}
+
+.gallery-title{
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+}
+
+.gallery-title h1{
+
+    color:#00C8FF;
+
+    margin-bottom:15px;
+
+}
+
+.gallery-grid{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+
+}
+
+.photo{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:10px;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+}
+
+.photo img{
+
+    width:100%;
+
+    border-radius:10px;
+
+    display:block;
+
+}
+
+.photo:hover{
+
+    transform:scale(1.05);
+
+}
+
+.next-section{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:60px;
+
+}
+
+/* ==========================
+        SURPRISE
+========================== */
+
+.surprise{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#071A2F;
+
+    color:white;
+
+    padding:30px;
+
+}
+
+.surprise-box{
+
+    width:90%;
+
+    max-width:500px;
+
+    text-align:center;
+
+    background:#102B46;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    box-shadow:0 0 40px rgba(0,200,255,.2);
+
+}
+
+.surprise-box h1{
+
+    font-size:90px;
+
+    margin-bottom:20px;
+
+}
+
+.surprise-box h2{
+
+    color:#00C8FF;
+
+    margin-bottom:20px;
+
+}
+
+.surprise-box p{
+
+    color:#d8ecff;
+
+    margin-bottom:40px;
+
+}
+
+/* ==========================
+        ENDING
+========================== */
+
+.ending{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#071A2F;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.ending-card{
+
+    width:90%;
+
+    max-width:700px;
+
+    padding:60px;
+
+    text-align:center;
+
+    background:white;
+
+    border-radius:25px;
+
+    position:relative;
+
+    z-index:2;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+
+}
+
+.ending-card h1{
+
+    color:#00AEEF;
+
+    margin-bottom:20px;
+
+}
+
+.ending-card h2{
+
+    margin-bottom:30px;
+
+}
+
+.ending-card p{
+
+    color:#333;
+
+    font-size:20px;
+
+    line-height:2;
+
+}
+
+/* ==========================
+      RESPONSIVE
+========================== */
+
+@media (max-width:768px){
+
+    h1{
+
+        font-size:36px;
+
+    }
+
+    h2{
+
+        font-size:24px;
+
+    }
+
+    .glass{
+
+        width:95%;
+
+        padding:35px 25px;
+
+    }
+
+    .cover-content{
+
+        width:95%;
+
+    }
+
+    .polaroid{
+
+        width:220px;
+
+    }
+
+    .journey-title h1{
+
+        font-size:34px;
+
+    }
+
+    .memory{
+
+        width:100%;
+
+        left:0!important;
+
+        padding-left:25px;
+
+        padding-right:25px;
+
+    }
+
+    .timeline::before{
+
+        display:none;
+
+    }
+
+    .memory-card{
+
+        margin-left:0;
+
+    }
+
+    .memory-card img{
+
+        height:250px;
+
+    }
+
+    .letter-paper{
+
+        padding:25px;
+
+    }
+
+    .letter-paper p{
+
+        font-size:16px;
+
+    }
+
+    .gallery-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .ending-card{
+
+        padding:35px 25px;
+
+    }
+
+}
+
+/* ==========================
+      FADE TRANSITION
+========================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+#lightbox{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.9);
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+#lightbox img{
+
+    max-width:90%;
+
+    max-height:90%;
+
+    border-radius:15px;
+
+}
+
+#closeLightbox{
+
+    position:absolute;
+
+    top:20px;
+
+    right:30px;
+
+    font-size:50px;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+/* Paksa semua section hidden benar-benar hilang */
+.hidden{
+    display:none !important;
+}
